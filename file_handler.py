@@ -4,15 +4,13 @@ import json
 
 
 def read_file(path):
-    f = open(path)
-    data = f.read()
-    return data
+    with open(path, encoding="utf-8") as f:
+        return f.read()
 
 
 def write_file(path, content):
-    f = open(path, "w")
-    f.write(content)
-    f.close()
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
 
 
 def load_config(path):
@@ -23,10 +21,10 @@ def load_config(path):
 
 
 def count_lines(path):
-    f = open(path)
     count = 0
-    for line in f.readlines():
-        count = count + 1
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            count = count + 1
     return count
 
 
